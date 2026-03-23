@@ -1,8 +1,8 @@
 export const PATHS = {
-  dashboard: '/',
+  dashboard: '/dashboard',
   login: '/login',
   signup: '/signup',
-  createTrip: '/trips/new',
+  createTrip: '/create-trip',
   tripDetails: '/trips/:tripId',
   profile: '/profile',
   sharedTrip: '/share/:shareId',

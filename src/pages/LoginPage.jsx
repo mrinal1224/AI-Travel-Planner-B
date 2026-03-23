@@ -1,15 +1,14 @@
 import PageHeader from '../components/common/PageHeader'
+import LoginForm from '../components/auth/LoginForm'
 
 function LoginPage() {
   return (
     <div>
       <PageHeader
         title="Welcome back"
-        description="Authentication flow will be implemented in the next feature. This is a UI placeholder."
+        description="Sign in with your email/password or continue with Google."
       />
-      <div className="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
-        Login form placeholder
-      </div>
+      <LoginForm />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth'
 import { PATHS } from '../../routes/paths'
 
 const navItems = [
@@ -10,6 +11,15 @@ const navItems = [
 
 function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const { user, logoutUser } = useAuth()
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser()
+    } catch {
+      // Silent fail to avoid blocking navigation layout.
+    }
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -18,14 +28,16 @@ function MainLayout() {
           <Link to={PATHS.dashboard} className="text-lg font-bold text-brand-900">
             AI Travel Planner
           </Link>
-          <button
-            type="button"
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 lg:hidden"
-            onClick={() => setIsSidebarOpen((prev) => !prev)}
-          >
-            Menu
-          </button>
-          <nav className="hidden items-center gap-6 lg:flex">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 lg:hidden"
+              onClick={() => setIsSidebarOpen((prev) => !prev)}
+            >
+              Menu
+            </button>
+          </div>
+          <nav className="hidden items-center gap-4 lg:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -37,6 +49,14 @@ function MainLayout() {
                 {item.label}
               </NavLink>
             ))}
+            <span className="text-xs text-slate-500">{user?.email}</span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Logout
+            </button>
           </nav>
         </div>
       </header>
@@ -58,6 +78,16 @@ function MainLayout() {
                 {item.label}
               </NavLink>
             ))}
+            <div className="mt-4 border-t border-slate-200 pt-4">
+              <p className="mb-2 text-xs text-slate-500">{user?.email}</p>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Logout
+              </button>
+            </div>
           </nav>
         </aside>
         <main className="min-h-[calc(100vh-4rem)]">

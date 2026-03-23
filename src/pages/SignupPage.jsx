@@ -1,15 +1,14 @@
 import PageHeader from '../components/common/PageHeader'
+import SignupForm from '../components/auth/SignupForm'
 
 function SignupPage() {
   return (
     <div>
       <PageHeader
         title="Create your account"
-        description="Signup logic and validation will be implemented in a future feature."
+        description="Start planning trips with secure Firebase authentication."
       />
-      <div className="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
-        Signup form placeholder
-      </div>
+      <SignupForm />
     </div>
   )
 }
